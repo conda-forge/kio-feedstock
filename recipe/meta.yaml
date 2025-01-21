@@ -1,5 +1,5 @@
 {% set name = "kio" %}
-{% set version = "5.76.0" %}
+{% set version = "6.7.0" %}
 {% set major_minor = ".".join(version.split(".")[:2]) %}
 
 package:
@@ -8,10 +8,10 @@ package:
 
 source:
   url: https://download.kde.org/stable/frameworks/{{ major_minor }}/kio-{{ version }}.tar.xz
-  sha256: 9351fc85c4020f2f77012e077f4f9d04d8f233e9b67f9b7619c9bc064714145b
+  sha256: df235019a07acd579920f6c655050e02dacf847c706f4b8279e755be46f9d990
 
 build:
-  number: 1
+  number: 0
   skip: true  # [not linux]
   run_exports:
     - {{ pin_subpackage('kio', max_pin='x.x') }}
@@ -19,6 +19,7 @@ build:
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
     - cmake
     - make
